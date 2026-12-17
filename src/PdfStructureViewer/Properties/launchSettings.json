@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PdfStructureViewer (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "PdfStructureViewer (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
