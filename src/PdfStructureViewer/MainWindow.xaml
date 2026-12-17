@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:PdfStructureViewer"
+    xmlns:models="using:PdfStructureViewer.Models"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
@@ -13,7 +14,28 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid>
+    <Grid Padding="16" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="PDF を開く" Command="{x:Bind ViewModel.OpenFileCommand}" />
+            <TextBlock Text="{x:Bind ViewModel.StatusMessage, Mode=OneWay}"
+                       VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" Text="{x:Bind ViewModel.ErrorMessage, Mode=OneWay}"
+                   TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+
+        <TreeView Grid.Row="2" ItemsSource="{x:Bind ViewModel.RootNodes}">
+            <TreeView.ItemTemplate>
+                <DataTemplate x:DataType="models:PdfNodeItem">
+                    <TreeViewItem Content="{x:Bind Name}" ItemsSource="{x:Bind Children}" />
+                </DataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
     </Grid>
 </Window>

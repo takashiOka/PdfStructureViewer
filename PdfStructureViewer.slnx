@@ -12,4 +12,8 @@
       <Deploy />
     </Project>
   </Folder>
+  <Folder Name="/ソリューション項目/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
 </Solution>
